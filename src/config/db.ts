@@ -6,7 +6,7 @@ const connectDB = async (): Promise<void> => {
     if (!mongoURI) {
       throw new Error("MongoDB connection string is missing");
     }
-    await mongoose.connect(process.env.MONGO_URI as string);
+    await mongoose.connect(mongoURI);
 
     console.log("MongoDB connected successfully");
   } catch (error) {
